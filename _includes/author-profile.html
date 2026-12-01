@@ -6,7 +6,21 @@
 
 <div itemscope itemtype="http://schema.org/Person">
 
+  {% assign avatar_file_exists = false %}
   {% if author.avatar %}
+    {% if author.avatar contains "://" %}
+      {% assign avatar_file_exists = true %}
+    {% else %}
+      {% assign avatar_path = author.avatar | prepend: "images/" %}
+      {% for static_file in site.static_files %}
+        {% if static_file.path == "/" | append: avatar_path %}
+          {% assign avatar_file_exists = true %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endif %}
+  {% if avatar_file_exists %}
   <div class="author__avatar">
     {% if author.avatar contains "://" %}
     	<img src="{{ author.avatar }}" alt="{{ author.name }}"  fetchpriority="high" />
